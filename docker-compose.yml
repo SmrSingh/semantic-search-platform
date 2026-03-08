@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  # ---------------------------------------------------------------------------
+  # build — one-shot container that creates FAISS index and GMM artifacts
+  # Run:  docker compose run --rm build
+  # ---------------------------------------------------------------------------
+  build:
+    build: .
+    command: python scripts/build_index.py
+    volumes:
+      - artifacts:/app/artifacts
+    environment:
+      - EMBED_BATCH_SIZE=256
+      - FAISS_NLIST=100
+      - GMM_MAX_K=30
+      - CACHE_THRESHOLD=0.85
+
+  # ---------------------------------------------------------------------------
+  # api — long-running FastAPI server
+  # Run:  docker compose up api
+  # ---------------------------------------------------------------------------
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - artifacts:/app/artifacts
+    environment:
+      - CACHE_THRESHOLD=0.85
+      - CACHE_TTL_SECONDS=3600
+      - CACHE_MAX_ENTRIES=1000
+      - LOG_LEVEL=info
+    depends_on:
+      - build
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  artifacts:
+    driver: local
