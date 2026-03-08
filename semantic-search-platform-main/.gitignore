@@ -1,0 +1,39 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ---- Virtual environments ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Generated artifacts (large binary files) ----
+artifacts/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Environment files ----
+.env
+
+# ---- IDE ----
+.vscode/settings.json
+.idea/
+*.sublime-workspace
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Pytest / coverage ----
+.pytest_cache/
+.coverage
+htmlcov/
