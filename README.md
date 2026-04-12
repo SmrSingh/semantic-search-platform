@@ -48,7 +48,7 @@ design decisions, data flow diagrams, and component rationale.
 ```
 semantic-search-platform/
 ├── app/
-│   ├── api/routes.py          # FastAPI endpoints
+│   ├── api/routes.py          
 │   ├── cache/semantic_cache.py
 │   ├── clustering/fuzzy_cluster.py
 │   ├── embeddings/embedder.py
@@ -57,10 +57,10 @@ semantic-search-platform/
 │   ├── services/query_service.py
 │   ├── models/schemas.py
 │   └── main.py
-├── scripts/build_index.py     # Offline build pipeline
+├── scripts/build_index.py     
 ├── experiments/cluster_analysis.ipynb
 ├── tests/
-├── artifacts/                 # Generated — not in git
+├── artifacts/                 
 ├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
@@ -212,41 +212,8 @@ Configure via `CACHE_THRESHOLD` in `.env`.
 
 ---
 
-## Development
 
-```bash
-# Run tests
-pytest tests/
 
-# Check API docs interactively
-uvicorn app.main:app --reload
-# → http://localhost:8000/docs
 
-# Open experiments notebook
-jupyter notebook experiments/cluster_analysis.ipynb
-```
 
----
 
-## Implementation Roadmap
-
-| Step | Module | Status |
-|------|--------|--------|
-| 1 | Architecture design | ✅ |
-| 2 | Dataset ingestion | 🔲 |
-| 3 | Embedding pipeline | 🔲 |
-| 4 | Vector database | 🔲 |
-| 5 | Fuzzy clustering | 🔲 |
-| 6 | Semantic cache | 🔲 |
-| 7 | Query service | 🔲 |
-| 8 | FastAPI endpoints | 🔲 |
-| 9 | State management | 🔲 |
-| 10 | Requirements file | ✅ |
-| 11 | Service start | ✅ |
-| 12 | Experiments notebook | 🔲 |
-| 13 | Full documentation | 🔲 |
-| 14 | Dockerization | ✅ |
-
----
-
-*Built with Python 3.11 · FastAPI · FAISS · sentence-transformers · scikit-learn*
