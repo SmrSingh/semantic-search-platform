@@ -79,12 +79,9 @@ cd semantic-search-platform
 python -m venv .venv
 # Windows
 .venv\Scripts\activate
-# macOS / Linux
-source .venv/bin/activate
-pip install -r requirements.txt
-```
 
-### 2. Configure environment
+
+
 
 ```bash
 cp .env.example .env   # edit threshold, batch size, etc. if needed
